@@ -58,45 +58,6 @@ npm run dev:desktop
 
 Electron 会为每次启动生成随机回环端口、实例 ID 和高熵令牌。单独运行 `dev:backend` 时使用固定开发令牌，仅供本机 Vite 调试；不要把本地 API 暴露到局域网或公网。
 
-## 检查和测试
-
-运行全部非付费门禁：
-
-```powershell
-npm run check
-```
-
-运行包含真实 Electron 窗口的发布门禁：
-
-```powershell
-npm run test:e2e:desktop
-npm run check:release
-```
-
-Electron E2E 使用 Playwright 启动真实桌面进程，并为用户目录、数据库和日志创建独立临时目录；完成后关闭测试 Sidecar 并删除临时数据，不读取开发数据库。
-
-`check:release` 依次执行：
-
-- Prettier 与 Ruff 格式检查。
-- Web TypeScript、Electron 语法和 Python 静态检查。
-- 前端行为测试和后端服务/数据库测试。
-- Electron 窗口、preload/IPC 和桌面文件导出的端到端测试。
-- Web 生产构建。
-
-单独运行：
-
-```powershell
-npm run format
-npm run lint
-npm run test
-npm run build
-```
-
-固定测试小说的核心闭环验收：
-
-```powershell
-.\scripts\verify-core-flow.ps1
-```
 
 ## 构建与产物
 
