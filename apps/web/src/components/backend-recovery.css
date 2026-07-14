@@ -1,0 +1,53 @@
+.backend-recovery {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 0.75rem;
+  align-items: start;
+  margin-bottom: 1rem;
+  padding: 1rem;
+  border: 1px solid #fbbf24;
+  border-radius: 8px;
+  color: #78350f;
+  background: #fffbeb;
+}
+
+.backend-recovery h2,
+.backend-recovery p {
+  margin: 0;
+}
+
+.backend-recovery h2 {
+  font-size: 1rem;
+}
+
+.backend-recovery p {
+  margin-top: 0.3rem;
+  line-height: 1.5;
+}
+
+.recovery-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.65rem 0.85rem;
+  border: 0;
+  border-radius: 8px;
+  color: #ffffff;
+  background: #92400e;
+  font-weight: 700;
+}
+
+.recovery-action:hover:not(:disabled) {
+  background: #78350f;
+}
+
+@media (max-width: 700px) {
+  .backend-recovery {
+    grid-template-columns: auto 1fr;
+  }
+
+  .recovery-action {
+    grid-column: 1 / -1;
+    justify-content: center;
+  }
+}

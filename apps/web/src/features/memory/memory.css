@@ -1,0 +1,348 @@
+.memory-page {
+  display: grid;
+  gap: 1rem;
+  padding-bottom: 1.5rem;
+}
+
+.memory-back-button {
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  gap: 0.45rem;
+  padding: 0.6rem 0.8rem;
+  border: 1px solid #b8c8c1;
+  border-radius: 8px;
+  color: #214f46;
+  background: #f7fbf9;
+  font-weight: 700;
+}
+
+.memory-back-button:hover {
+  border-color: #6f968a;
+  background: #e9f2ef;
+}
+
+.memory-header,
+.memory-detail-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.25rem 1.4rem;
+  border: 1px solid #cedbd5;
+  border-radius: 14px;
+  background: #eaf2ef;
+}
+
+.memory-header p,
+.memory-header span,
+.memory-detail-heading p,
+.memory-detail-heading span {
+  margin: 0;
+  color: #64756f;
+}
+
+.memory-header h2,
+.memory-detail-heading h2 {
+  margin: 0.2rem 0;
+  color: #173f38;
+}
+
+.memory-card {
+  display: grid;
+  gap: 1rem;
+  padding: 1.1rem;
+  border: 1px solid #ddd3c4;
+  border-radius: 12px;
+  background: #fffdf9;
+  box-shadow: 0 7px 20px rgb(75 57 35 / 5%);
+}
+
+.memory-plan-card {
+  border-color: #d8c5a9;
+  background: #fff9ef;
+}
+
+.section-heading,
+.memory-collection-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.section-heading h3,
+.memory-collection-heading h3 {
+  margin: 0.2rem 0 0;
+}
+
+.section-heading span,
+.memory-collection-heading span {
+  color: #a45b42;
+  font-size: 0.78rem;
+}
+
+.section-heading button,
+.memory-collection-heading button,
+.memory-detail-heading button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.planning-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.85rem;
+}
+
+.planning-grid label,
+.memory-dialog-form label {
+  display: grid;
+  gap: 0.35rem;
+  color: #364d46;
+  font-weight: 650;
+}
+
+.planning-grid textarea,
+.memory-dialog-form input,
+.memory-dialog-form textarea,
+.memory-dialog-form select {
+  width: 100%;
+  padding: 0.65rem;
+  border: 1px solid #cfc5b7;
+  border-radius: 7px;
+  background: #fff;
+  font: inherit;
+}
+
+.planning-grid textarea {
+  min-height: 5rem;
+  resize: vertical;
+}
+
+.memory-columns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.85rem;
+}
+
+.memory-collection-card {
+  align-content: start;
+  background: #f8fbf9;
+}
+
+.memory-add-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.5rem 0.7rem;
+  border: 1px solid #9fb9b0;
+  border-radius: 7px;
+  color: #245249;
+  background: #fff;
+  font-weight: 700;
+}
+
+.memory-entry-list {
+  display: grid;
+  gap: 0.55rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.memory-entry-list li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.75rem;
+  padding: 0.75rem;
+  border: 1px solid #dce5e1;
+  border-radius: 8px;
+  background: #fff;
+}
+
+.memory-entry-copy {
+  display: grid;
+  gap: 0.2rem;
+  min-width: 0;
+}
+
+.memory-entry-copy span {
+  color: #a65c42;
+  font-size: 0.74rem;
+}
+
+.memory-entry-copy strong,
+.memory-entry-copy p {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.memory-entry-copy p {
+  margin: 0;
+  color: #68736e;
+  font-size: 0.85rem;
+}
+
+.memory-entry-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.memory-entry-actions button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.4rem 0.5rem;
+  border: 1px solid #d8ddd9;
+  border-radius: 6px;
+  background: #fff;
+}
+
+.memory-view-all {
+  justify-self: start;
+  padding: 0;
+  border: 0;
+  color: #245249;
+  background: transparent;
+  font-weight: 700;
+}
+
+.memory-collection-empty,
+.memory-detail-empty {
+  margin: 0;
+  padding: 1rem;
+  border: 1px dashed #c9d5d0;
+  border-radius: 8px;
+  color: #6c7772;
+  text-align: center;
+}
+
+.memory-collection-view {
+  display: grid;
+  gap: 1rem;
+}
+
+.memory-entry-list.expanded {
+  gap: 0.75rem;
+}
+
+.memory-entry-list.expanded li {
+  padding: 1rem;
+}
+
+.memory-entry-list.expanded .memory-entry-copy p {
+  overflow: visible;
+  line-height: 1.55;
+  text-overflow: clip;
+  white-space: pre-wrap;
+}
+
+.memory-dialog-backdrop {
+  position: fixed;
+  z-index: 1000;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 1.5rem;
+  background: rgb(15 23 42 / 42%);
+}
+
+.memory-item-dialog {
+  width: min(760px, 100%);
+  max-height: min(760px, calc(100vh - 3rem));
+  overflow: auto;
+  padding: 1.2rem;
+  border: 1px solid #d6ccbd;
+  border-radius: 12px;
+  background: #fffdf9;
+  box-shadow: 0 24px 70px rgb(15 23 42 / 24%);
+}
+
+.memory-item-dialog > header {
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.memory-item-dialog h2 {
+  margin: 0.2rem 0 0;
+}
+
+.memory-item-dialog header span {
+  color: #a45b42;
+  font-size: 0.78rem;
+}
+
+.memory-item-dialog header > button {
+  width: 2rem;
+  height: 2rem;
+  border: 1px solid #d6ccbd;
+  border-radius: 6px;
+  background: #fff;
+  font-size: 1.2rem;
+}
+
+.memory-dialog-form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.85rem;
+}
+
+.memory-dialog-form .wide,
+.memory-dialog-form footer,
+.memory-dialog-error {
+  grid-column: 1 / -1;
+}
+
+.memory-dialog-form textarea {
+  resize: vertical;
+}
+
+.memory-dialog-form footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.6rem;
+  padding-top: 0.25rem;
+}
+
+.danger-text {
+  color: #b42318;
+}
+
+@media (max-width: 1000px) {
+  .planning-grid,
+  .memory-columns {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 700px) {
+  .memory-header,
+  .memory-detail-heading,
+  .section-heading {
+    align-items: stretch;
+    flex-direction: column;
+  }
+  .planning-grid,
+  .memory-columns,
+  .memory-dialog-form {
+    grid-template-columns: 1fr;
+  }
+  .memory-dialog-form .wide,
+  .memory-dialog-form footer,
+  .memory-dialog-error {
+    grid-column: auto;
+  }
+  .memory-entry-list li {
+    grid-template-columns: 1fr;
+  }
+  .memory-entry-actions {
+    justify-content: flex-end;
+  }
+}

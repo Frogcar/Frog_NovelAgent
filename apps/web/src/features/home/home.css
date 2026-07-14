@@ -1,0 +1,300 @@
+.guided-workflow-page {
+  display: grid;
+  gap: 1rem;
+}
+
+.guided-workflow-header,
+.guided-workflow-summary,
+.guided-workflow-content,
+.workflow-detail-grid {
+  display: grid;
+  gap: 1rem;
+}
+
+.guided-workflow-header {
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+}
+
+.guided-workflow-header .section-title {
+  margin-bottom: 0.35rem;
+}
+
+.guided-workflow-header .section-title p,
+.guided-workflow-header > div > span {
+  margin: 0;
+  color: #64748b;
+  line-height: 1.6;
+}
+
+.guided-workflow-header h2,
+.workflow-principle-card h3,
+.workflow-step-detail h3,
+.workflow-step-detail h4,
+.workflow-step-detail p {
+  margin: 0;
+}
+
+.guided-workflow-header h2 {
+  margin-bottom: 0.35rem;
+  font-size: clamp(1.5rem, 2vw, 2rem);
+}
+
+.guided-workflow-summary {
+  grid-template-columns: minmax(220px, 0.32fr) minmax(0, 1fr);
+}
+
+.workflow-progress-card,
+.workflow-principle-card,
+.workflow-step-navigation,
+.workflow-step-detail {
+  border: 1px solid #d9dee7;
+  border-radius: 8px;
+  background: #ffffff;
+}
+
+.workflow-progress-card,
+.workflow-principle-card {
+  display: grid;
+  gap: 0.5rem;
+  padding: 1rem;
+}
+
+.workflow-progress-card > span,
+.workflow-principle-card > span,
+.workflow-step-detail header > span {
+  color: #9a3412;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.workflow-progress-card strong {
+  color: #1d4ed8;
+  font-size: 2.25rem;
+  line-height: 1;
+}
+
+.workflow-progress-card small,
+.workflow-principle-card p,
+.workflow-step-detail header p,
+.workflow-step-detail footer > span {
+  color: #64748b;
+  line-height: 1.6;
+}
+
+.workflow-progress-track {
+  height: 0.65rem;
+  overflow: hidden;
+  appearance: none;
+  border: 0;
+  border-radius: 999px;
+  background: #e2e8f0;
+}
+
+.workflow-progress-track::-webkit-progress-bar {
+  border-radius: 999px;
+  background: #e2e8f0;
+}
+
+.workflow-progress-track::-webkit-progress-value {
+  border-radius: 999px;
+  background: #2563eb;
+}
+
+.workflow-progress-track::-moz-progress-bar {
+  border-radius: 999px;
+  background: #2563eb;
+}
+
+.guided-workflow-content {
+  grid-template-columns: minmax(240px, 0.36fr) minmax(0, 1fr);
+  align-items: start;
+}
+
+.workflow-step-navigation {
+  display: grid;
+  gap: 0.5rem;
+  padding: 0.75rem;
+}
+
+.workflow-step-button {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 0.75rem;
+  align-items: center;
+  width: 100%;
+  padding: 0.75rem;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  color: #334155;
+  background: #fbfcfd;
+  text-align: left;
+}
+
+.workflow-step-button:hover,
+.workflow-step-button.selected {
+  border-color: #93c5fd;
+  background: #eff6ff;
+}
+
+.workflow-step-button.selected {
+  color: #1e3a8a;
+}
+
+.workflow-step-button.completed {
+  border-color: #bbf7d0;
+}
+
+.workflow-step-number {
+  display: grid;
+  width: 2rem;
+  height: 2rem;
+  place-items: center;
+  border-radius: 999px;
+  color: #1d4ed8;
+  background: #dbeafe;
+  font-size: 0.8rem;
+  font-weight: 800;
+}
+
+.workflow-step-button.completed .workflow-step-number {
+  color: #166534;
+  background: #dcfce7;
+}
+
+.workflow-step-label {
+  display: grid;
+  gap: 0.15rem;
+}
+
+.workflow-step-label small {
+  color: #64748b;
+}
+
+.workflow-step-detail {
+  display: grid;
+  gap: 1rem;
+  padding: 1.25rem;
+}
+
+.workflow-step-detail header {
+  display: grid;
+  gap: 0.45rem;
+}
+
+.workflow-step-detail h3 {
+  font-size: clamp(1.35rem, 2vw, 1.8rem);
+}
+
+.workflow-detail-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.workflow-detail-grid section,
+.workflow-checklist {
+  display: grid;
+  gap: 0.65rem;
+  padding: 1rem;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  background: #fbfcfd;
+}
+
+.workflow-detail-grid h4,
+.workflow-checklist h4 {
+  font-size: 1rem;
+}
+
+.workflow-detail-grid ul,
+.workflow-checklist ul {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0;
+  padding-left: 1.1rem;
+  color: #475569;
+  line-height: 1.5;
+}
+
+.workflow-checklist ul {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  padding: 0;
+  list-style: none;
+}
+
+.workflow-checklist li {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  padding: 0.65rem 0.75rem;
+  border: 1px solid #d9dee7;
+  border-radius: 8px;
+  color: #334155;
+  background: #ffffff;
+}
+
+.workflow-checklist svg {
+  flex: 0 0 auto;
+  color: #2563eb;
+}
+
+.workflow-step-detail footer {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 0.25rem;
+}
+
+.workflow-step-detail footer > span {
+  max-width: 42rem;
+}
+
+.workflow-step-detail .primary-action {
+  display: inline-flex;
+  gap: 0.45rem;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+}
+
+@media (max-width: 1024px) {
+  .guided-workflow-content {
+    grid-template-columns: minmax(220px, 0.4fr) minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 840px) {
+  .guided-workflow-summary,
+  .guided-workflow-content {
+    grid-template-columns: 1fr;
+  }
+
+  .workflow-step-navigation {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  .guided-workflow-header,
+  .workflow-detail-grid,
+  .workflow-checklist ul {
+    grid-template-columns: 1fr;
+  }
+
+  .guided-workflow-header .secondary-action {
+    width: 100%;
+  }
+
+  .workflow-step-navigation {
+    grid-template-columns: 1fr;
+  }
+
+  .workflow-step-detail footer {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .workflow-step-detail footer .primary-action {
+    width: 100%;
+  }
+}

@@ -1,0 +1,105 @@
+.data-tools-page,
+.data-tool-card {
+  display: grid;
+  gap: 1rem;
+}
+.data-tools-header p,
+.data-tools-header span,
+.data-tool-card p {
+  margin: 0;
+  color: #64748b;
+  line-height: 1.6;
+}
+.data-tools-header h2,
+.data-tool-card h3 {
+  margin: 0.2rem 0;
+}
+.data-tools-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(360px, 1fr));
+  gap: 1rem;
+  align-items: start;
+}
+.data-tool-card {
+  padding: 1rem;
+  border: 1px solid #d9dee7;
+  border-radius: 8px;
+  background: #fff;
+}
+.data-tool-card > header,
+.restore-warning,
+.data-tool-actions {
+  display: flex;
+  gap: 0.65rem;
+  align-items: flex-start;
+}
+.data-tool-card label {
+  display: grid;
+  gap: 0.35rem;
+  color: #475569;
+  font-size: 0.85rem;
+}
+.data-tool-card select {
+  width: 100%;
+  padding: 0.55rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  background: #fff;
+  font: inherit;
+}
+.data-tool-check {
+  grid-template-columns: auto 1fr;
+  align-items: center;
+}
+.data-tool-actions {
+  justify-content: flex-end;
+}
+.data-tool-actions button {
+  display: inline-flex;
+  gap: 0.4rem;
+  align-items: center;
+}
+.backup-card dl {
+  display: grid;
+  gap: 0.65rem;
+  margin: 0;
+}
+.backup-card dl div {
+  display: grid;
+  gap: 0.2rem;
+  padding: 0.65rem;
+  border-radius: 6px;
+  background: #f8fafc;
+}
+.backup-card dt {
+  color: #64748b;
+  font-size: 0.75rem;
+}
+.backup-card dd {
+  overflow-wrap: anywhere;
+  margin: 0;
+  color: #334155;
+  font-size: 0.82rem;
+}
+.restore-warning {
+  padding: 0.75rem;
+  color: #92400e;
+  background: #fffbeb;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  line-height: 1.55;
+}
+.data-tools-notice {
+  padding: 0.75rem;
+  border-radius: 8px;
+}
+.data-tools-notice.success {
+  color: #166534;
+  background: #f0fdf4;
+  border: 1px solid #bbf7d0;
+}
+.data-tools-notice.error {
+  color: #991b1b;
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+}

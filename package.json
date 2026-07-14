@@ -1,0 +1,79 @@
+{
+  "name": "noval-agent",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Local-first AI novel creation desktop MVP.",
+  "main": "apps/desktop/src/main.cjs",
+  "workspaces": [
+    "apps/web",
+    "apps/desktop"
+  ],
+  "scripts": {
+    "dev:web": "npm --workspace apps/web run dev",
+    "dev:desktop": "npm --workspace apps/desktop run dev",
+    "dev:backend": "powershell -NoProfile -Command \"$env:NOVEL_AGENT_AUTH_TOKEN='novel-agent-dev-token'; $env:NOVEL_AGENT_INSTANCE_ID='standalone-dev'; .\\.venv\\Scripts\\python.exe -m backend.sidecar\"",
+    "build": "npm run build:web",
+    "build:web": "npm --workspace apps/web run build",
+    "build:sidecar": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/build-sidecar.ps1",
+    "verify:sidecar": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/verify-sidecar.ps1",
+    "build:windows": "npm run build:web && npm run build:sidecar && electron-builder --win nsis --x64",
+    "verify:windows-package": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/verify-windows-package.ps1",
+    "format": "prettier --write \"apps/**/*.{cjs,css,html,json,ts,tsx}\" package.json && .venv\\Scripts\\python.exe -m ruff format backend && .venv\\Scripts\\python.exe -m ruff check --fix backend",
+    "format:check": "prettier --check \"apps/**/*.{cjs,css,html,json,ts,tsx}\" package.json && .venv\\Scripts\\python.exe -m ruff format --check backend",
+    "lint": "npm run lint:web && npm run lint:desktop && npm run lint:backend",
+    "lint:web": "npm --workspace apps/web run check",
+    "lint:desktop": "npm --workspace apps/desktop run check",
+    "lint:backend": ".venv\\Scripts\\python.exe -m ruff check backend && .venv\\Scripts\\python.exe -m compileall -q backend",
+    "test": "npm run test:web && npm run test:desktop && npm run test:backend",
+    "test:web": "npm --workspace apps/web run test",
+    "test:desktop": "npm --workspace apps/desktop run test",
+    "test:e2e:desktop": "playwright test --config apps/desktop/playwright.config.cjs",
+    "test:backend": ".venv\\Scripts\\python.exe -m unittest discover -s backend/tests -v",
+    "check": "npm run format:check && npm run lint && npm run test && npm run build:web",
+    "check:release": "npm run check && npm run test:e2e:desktop",
+    "dev": "concurrently \"npm run dev:web\" \"npm run dev:desktop\""
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.61.1",
+    "concurrently": "^9.2.1",
+    "prettier": "^3.9.5"
+  },
+  "build": {
+    "appId": "com.novelagent.desktop",
+    "productName": "AI 小说创作 Agent",
+    "electronVersion": "43.1.0",
+    "asar": true,
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "apps/desktop/src/**/*",
+      "apps/web/dist/**/*",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "apps/desktop/build/sidecar/novel-agent-backend.exe",
+        "to": "sidecar/novel-agent-backend.exe"
+      }
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "artifactName": "NovelAgent-Setup-${version}-${arch}.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "deleteAppDataOnUninstall": false
+    }
+  }
+}

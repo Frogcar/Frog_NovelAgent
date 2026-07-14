@@ -1,0 +1,82 @@
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  height: 100vh;
+  min-height: 0;
+  padding: 1.25rem;
+  overflow: hidden;
+  background: #111827;
+  color: #f8fafc;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.brand strong,
+.backend-status strong {
+  display: block;
+  font-size: 0.95rem;
+}
+
+.sidebar .brand span,
+.sidebar .backend-status span {
+  color: #cbd5e1;
+}
+
+.brand-mark {
+  display: grid;
+  width: 2.5rem;
+  height: 2.5rem;
+  place-items: center;
+  border-radius: 8px;
+  background: #263244;
+}
+
+.nav-list {
+  display: grid;
+  gap: 0.5rem;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem;
+  color: #dbe4ef;
+  background: transparent;
+  text-align: left;
+}
+
+.nav-item:hover,
+.nav-item.active {
+  background: #263244;
+  color: #ffffff;
+}
+
+.backend-status {
+  display: flex;
+  gap: 0.75rem;
+  align-items: flex-start;
+  margin-top: auto;
+  padding: 0.75rem;
+  border: 1px solid #334155;
+  border-radius: 8px;
+}
+
+.status-dot {
+  width: 0.65rem;
+  height: 0.65rem;
+  margin-top: 0.35rem;
+  border-radius: 999px;
+  background: #ef4444;
+}
+
+.status-dot.ok {
+  background: #22c55e;
+}

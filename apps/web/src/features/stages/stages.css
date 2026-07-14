@@ -1,0 +1,295 @@
+.stage-workspace {
+  display: grid;
+  grid-template-rows: auto auto minmax(0, 1fr);
+  height: 100%;
+  min-height: 0;
+  gap: 14px;
+}
+.stage-workspace-header {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 18px;
+  padding: 22px 24px;
+  color: #f8f2e8;
+  background: linear-gradient(125deg, #173f39, #265c50);
+  border-radius: 18px;
+  box-shadow: 0 14px 30px rgb(21 62 56 / 16%);
+}
+.stage-workspace-header h2 {
+  margin: 4px 0 6px;
+  font-family: Georgia, "STSong", serif;
+  font-size: 1.65rem;
+}
+.stage-workspace-header p,
+.stage-workspace-header span {
+  margin: 0;
+  color: #d8e7e2;
+}
+.stage-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 0;
+  padding: 7px 0;
+  color: #f8f2e8;
+  background: transparent;
+}
+.stage-status {
+  padding: 7px 12px;
+  border: 1px solid rgb(255 255 255 / 28%);
+  border-radius: 999px;
+  font-size: 0.82rem;
+}
+.stage-status-active {
+  background: #c96f4a;
+  color: white !important;
+}
+.stage-tabs {
+  display: flex;
+  gap: 8px;
+  padding: 7px;
+  overflow-x: auto;
+  border: 1px solid #e1d8c9;
+  border-radius: 14px;
+  background: #fffdf9;
+}
+.stage-tabs button {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  flex: 1;
+  justify-content: center;
+  min-width: 112px;
+  padding: 10px 12px;
+  border: 0;
+  border-radius: 9px;
+  color: #58645f;
+  background: transparent;
+}
+.stage-tabs button.active {
+  color: #fff;
+  background: #245249;
+}
+.stage-workspace-content {
+  min-height: 0;
+  overflow: auto;
+}
+.stage-overview-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+.stage-overview-card,
+.stage-form-card,
+.background-card {
+  border: 1px solid #e4dacb;
+  border-radius: 14px;
+  background: #fffdf9;
+  box-shadow: 0 8px 22px rgb(75 57 35 / 6%);
+}
+.stage-overview-card {
+  padding: 18px;
+}
+.stage-overview-card span {
+  color: #7b807d;
+  font-size: 0.82rem;
+}
+.stage-overview-card strong {
+  display: block;
+  margin: 6px 0;
+  color: #183f39;
+  font:
+    700 1.6rem Georgia,
+    serif;
+}
+.stage-overview-actions {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 14px;
+}
+.stage-overview-actions button {
+  min-height: 92px;
+  padding: 16px;
+  text-align: left;
+  border: 1px solid #dfd5c5;
+  border-radius: 13px;
+  color: #183f39;
+  background: #fffaf3;
+}
+.stage-overview-actions button strong,
+.stage-overview-actions button span {
+  display: block;
+}
+.stage-overview-actions button span {
+  margin-top: 6px;
+  color: #6f7672;
+  font-size: 0.84rem;
+}
+.stage-background-page,
+.stage-planning-page {
+  display: grid;
+  gap: 14px;
+}
+.stage-section-heading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 16px;
+}
+.stage-section-heading h3,
+.stage-section-heading p {
+  margin: 0;
+}
+.stage-section-heading p {
+  margin-top: 4px;
+  color: #6d746f;
+}
+.background-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.background-toolbar button {
+  padding: 8px 12px;
+  border: 1px solid #dcd3c6;
+  border-radius: 999px;
+  background: #fffdf9;
+}
+.background-toolbar button.active {
+  color: #fff;
+  background: #245249;
+  border-color: #245249;
+}
+.background-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+.background-card {
+  padding: 16px;
+}
+.background-card header {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+}
+.background-card h4 {
+  margin: 6px 0 8px;
+}
+.background-card p {
+  color: #626a66;
+  white-space: pre-wrap;
+}
+.stage-form-card {
+  padding: 20px;
+}
+.stage-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+.stage-form-grid label {
+  display: grid;
+  gap: 6px;
+  font-weight: 650;
+}
+.stage-form-grid textarea,
+.stage-form-grid input,
+.stage-extra-instruction {
+  width: 100%;
+  border: 1px solid #d9d0c3;
+  border-radius: 9px;
+  padding: 10px;
+  background: white;
+  resize: vertical;
+}
+.stage-form-grid .wide {
+  grid-column: 1 / -1;
+}
+.stage-planning-actions {
+  display: flex;
+  align-items: end;
+  gap: 10px;
+}
+.stage-planning-actions label {
+  flex: 1;
+  display: grid;
+  gap: 6px;
+}
+
+.stage-writing-page,
+.stage-writing-setup,
+.stage-chapter-review {
+  display: grid;
+  gap: 14px;
+}
+
+.stage-writing-page-desk {
+  height: 100%;
+  min-height: 0;
+}
+
+.stage-writing-setup h3,
+.stage-writing-setup p {
+  margin: 4px 0;
+}
+
+.stage-writing-setup textarea {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #d9d0c3;
+  border-radius: 9px;
+  resize: vertical;
+}
+
+.stage-chapter-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.stage-chapter-list article {
+  padding: 15px;
+  border: 1px solid #dfd5c8;
+  border-radius: 12px;
+  background: #fffdf9;
+}
+
+.stage-chapter-list span {
+  color: #b75f40;
+  font-size: 0.76rem;
+}
+
+.stage-chapter-list h4 {
+  margin: 5px 0;
+}
+
+.stage-chapter-list p {
+  margin: 0;
+  color: #69716d;
+}
+.stage-conversation-page {
+  height: 100%;
+  min-height: 0;
+}
+.stage-conversation-page .conversation-page {
+  height: 100%;
+}
+.stage-inspector-stat {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 12px;
+  color: #31594f;
+}
+@media (max-width: 1100px) {
+  .stage-overview-grid,
+  .background-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .stage-overview-actions {
+    grid-template-columns: 1fr;
+  }
+}
